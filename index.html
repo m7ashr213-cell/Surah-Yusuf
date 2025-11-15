@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عمر ابن ضياء الدين - Amr Ibn Diaa Eldean</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e);
+            color: #f1f1f1;
+            line-height: 1.6;
+            padding-top: 70px; /* علشان الهيدر الثابت */
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(10, 10, 20, 0.95);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffcc00;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .logo-text {
+            text-align: center;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2px;
+        }
+        
+        .logo-text .en {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #ffcc00;
+        }
+        
+        .video-section {
+            background: rgba(30, 30, 46, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        
+        .video-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .interaction-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+        }
+        
+        .likes-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #ffcc00;
+        }
+        
+        .likes-count i {
+            color: #e74c3c;
+        }
+        
+        .reactions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .reaction-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .reaction-btn:hover {
+            transform: scale(1.2);
+            background: rgba(255, 204, 0, 0.2);
+        }
+        
+        .reaction-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+        }
+        
+        /* نافذة خيارات التنزيل */
+        .download-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .download-options {
+            background: rgba(30, 30, 46, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(255, 204, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .download-options h3 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .download-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            width: 100%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .download-option:hover {
+            background: rgba(255, 204, 0, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #aaa;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            background: rgba(231, 76, 60, 0.3);
+            color: white;
+        }
+        
+        .comments-section {
+            background: rgba(30, 30, 46, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffcc00;
+        }
+        
+        .section-title i {
+            color: #ffcc00;
+        }
+        
+        .comment {
+            display: flex;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .comment:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .comment-content {
+            flex: 1;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: #ffcc00;
+        }
+        
+        .comment-time {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .comment-text {
+            color: #ddd;
+            line-height: 1.5;
+            font-size: 1.05rem;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .comment-action {
+            background: none;
+            border: none;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+        
+        .comment-action:hover {
+            color: #ffcc00;
+        }
+        
+        .add-comment {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .add-comment input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .add-comment input:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+        }
+        
+        .add-comment input::placeholder {
+            color: #aaa;
+        }
+        
+        .add-comment button {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #1a1a2e;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-comment button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 100px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo-text .en {
+                font-size: 1.1rem;
+            }
+            
+            .interaction-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .comment-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 204, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.Zj3rpVdkeSOH1_4HMwFdZAHaHa?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="عمر ابن ضياء" class="logo-img pulse">
+                <div class="logo-text">
+                    <h1>عمر ابن ضياء</h1>
+                    <div class="en">Amr Ibn Diaa</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="video-section">
+            <div class="video-container">
+                <!-- الفيديو الجديد يشتغل تلقائي -->
+                <iframe 
+                    class="video-player"
+                    src="https://www.youtube.com/embed/1lYvrd68JwE?si=HJSBVecBQvPlTV8g&autoplay=1&mute=1&rel=0&modestbranding=1&controls=1&showinfo=0"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    id="videoFrame">
+                </iframe>
+            </div>
+            
+            <div class="interaction-bar">
+                <div class="likes-count">
+                    <i class="fas fa-heart"></i>
+                    <span>200 لايك</span>
+                </div>
+                
+                <div class="reactions">
+                    <button class="reaction-btn" data-reaction="like">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span class="reaction-count">200</span>
+                    </button>
+                    <button class="reaction-btn" data-reaction="love">
+                        <i class="fas fa-heart"></i>
+                        <span class="reaction-count">0</span>
+                    </button>
+                    <button class="reaction-btn" data-reaction="haha">
+                        <i class="fas fa-laugh"></i>
+                        <span class="reaction-count">0</span>
+                    </button>
+                    <button class="reaction-btn" data-reaction="wow">
+                        <i class="fas fa-surprise"></i>
+                        <span class="reaction-count">0</span>
+                    </button>
+                    <button class="reaction-btn" data-reaction="sad">
+                        <i class="fas fa-sad-tear"></i>
+                        <span class="reaction-count">0</span>
+                    </button>
+                    <button class="reaction-btn" data-reaction="angry">
+                        <i class="fas fa-angry"></i>
+                        <span class="reaction-count">0</span>
+                    </button>
+                </div>
+                
+                <button class="download-btn" id="openDownloadModal">
+                    <i class="fas fa-download"></i>
+                    تنزيل
+                </button>
+            </div>
+        </section>
+
+        <!-- نافذة خيارات التنزيل -->
+        <div class="download-modal" id="downloadModal">
+            <div class="download-options">
+                <h3>خيارات التنزيل</h3>
+                <button class="download-option" id="downloadAudio">
+                    <i class="fas fa-music"></i>
+                    تنزيل كصوت
+                </button>
+                <button class="download-option" id="downloadVideo">
+                    <i class="fas fa-video"></i>
+                    تنزيل كفيديو
+                </button>
+                <button class="close-modal" id="closeModal">إغلاق</button>
+            </div>
+        </div>
+
+        <section class="comments-section">
+            <h2 class="section-title">
+                <i class="fas fa-comments"></i>
+                الكومنتات
+            </h2>
+            
+            <div class="comments-list">
+                <div class="comment">
+                    <div class="comment-avatar">م</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-author">محمد أحمد</span>
+                            <span class="comment-time">منذ ساعتين</span>
+                        </div>
+                        <p class="comment-text">ربنا يبارك فيك يا شيخ عمر، صوتك تحفة اوووووي ربنا يجعله في ميزان حسناتك</p>
+                        <div class="comment-actions">
+                            <button class="comment-action">
+                                <i class="fas fa-thumbs-up"></i>
+                                عاجبني
+                            </button>
+                            <button class="comment-action">
+                                <i class="fas fa-reply"></i>
+                                رد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comment">
+                    <div class="comment-avatar">س</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-author">سارة خالد</span>
+                            <span class="comment-time">منذ 5 ساعات</span>
+                        </div>
+                        <p class="comment-text">ما شاء الله صوتك تحفة اوي</p>
+                        <div class="comment-actions">
+                            <button class="comment-action">
+                                <i class="fas fa-thumbs-up"></i>
+                                عاجبني
+                            </button>
+                            <button class="comment-action">
+                                <i class="fas fa-reply"></i>
+                                رد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comment">
+                    <div class="comment-avatar">ع</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-author">علي محمود</span>
+                            <span class="comment-time">منذ يوم</span>
+                        </div>
+                        <p class="comment-text">ياريت تعمل قناة تنزل فيها كل السور</p>
+                        <div class="comment-actions">
+                            <button class="comment-action">
+                                <i class="fas fa-thumbs-up"></i>
+                                عاجبني
+                            </button>
+                            <button class="comment-action">
+                                <i class="fas fa-reply"></i>
+                                رد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comment">
+                    <div class="comment-avatar">ن</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-author">نوران</span>
+                            <span class="comment-time">منذ يومين</span>
+                        </div>
+                        <p class="comment-text">أحلى فيديو شفته النهاردة، ربنا يزيدك من فضله يا شيخ عمر</p>
+                        <div class="comment-actions">
+                            <button class="comment-action">
+                                <i class="fas fa-thumbs-up"></i>
+                                عاجبني
+                            </button>
+                            <button class="comment-action">
+                                <i class="fas fa-reply"></i>
+                                رد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="add-comment">
+                <input type="text" placeholder="اكتب كومنتك هنا...">
+                <button>نشر</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025 موقع عمر ابن ضياء</p>
+        </div>
+    </footer>
+
+    <script>
+        // الفيديو هيشتغل تلقائي من غير ما نحتاج نضيف كود تشغيل
+        
+        // تفاعل أزرار الرياكت
+        document.querySelectorAll('.reaction-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const reaction = this.getAttribute('data-reaction');
+                const countElement = this.querySelector('.reaction-count');
+                let count = parseInt(countElement.textContent);
+                
+                // زيادة العداد
+                count++;
+                countElement.textContent = count;
+                
+                // تغيير اللون للإشارة إلى التفاعل
+                this.style.background = 'rgba(255, 204, 0, 0.3)';
+                this.style.color = '#ffcc00';
+                
+                // إظهار رسالة للمستخدم
+                let reactionText = '';
+                switch(reaction) {
+                    case 'like': reactionText = 'لايك'; break;
+                    case 'love': reactionText = 'قلب'; break;
+                    case 'haha': reactionText = 'ضحك'; break;
+                    case 'wow': reactionText = 'دهشة'; break;
+                    case 'sad': reactionText = 'حزن'; break;
+                    case 'angry': reactionText = 'غضب'; break;
+                }
+                
+                // رسالة باللهجة المصرية بدون "يا برنس"
+                alert(`تم اضافة ${reactionText}!`);
+            });
+        });
+        
+        // نافذة خيارات التنزيل
+        const downloadModal = document.getElementById('downloadModal');
+        const openDownloadModal = document.getElementById('openDownloadModal');
+        const closeModal = document.getElementById('closeModal');
+        const downloadAudio = document.getElementById('downloadAudio');
+        const downloadVideo = document.getElementById('downloadVideo');
+        
+        // فتح نافذة التنزيل
+        openDownloadModal.addEventListener('click', function() {
+            downloadModal.style.display = 'flex';
+        });
+        
+        // إغلاق نافذة التنزيل
+        closeModal.addEventListener('click', function() {
+            downloadModal.style.display = 'none';
+        });
+        
+        // إغلاق النافذة عند النقر خارجها
+        window.addEventListener('click', function(event) {
+            if (event.target === downloadModal) {
+                downloadModal.style.display = 'none';
+            }
+        });
+        
+        // تنزيل كصوت - اللينك الجديد
+        downloadAudio.addEventListener('click', function() {
+            // فتح لينك Mediafire في تاب جديد
+            window.open('https://www.mediafire.com/file/wuk92z7ft3tce8r/سورة+يوسف+كاملة+عمر+ضياء+الدين+بدون+مؤثرات(M4A_128K).m4a/file', '_blank');
+            downloadModal.style.display = 'none';
+            alert('هتتوجه لصفحة التحميل على Mediafire علشان تنزل الصوت!');
+        });
+        
+        // تنزيل كفيديو - اللينك الجديد
+        downloadVideo.addEventListener('click', function() {
+            // فتح لينك Mediafire في تاب جديد
+            window.open('https://www.mediafire.com/file/pp4a2b8fxfyjy2i/سورة+يوسف+كاملة+عمر+ضياء+الدين+بدون+مؤثرات(720P_HD).mp4/file', '_blank');
+            downloadModal.style.display = 'none';
+            alert('هتتوجه لصفحة التحميل على Mediafire علشان تنزل الفيديو!');
+        });
+        
+        // إضافة تعليق جديد
+        document.querySelector('.add-comment button').addEventListener('click', function() {
+            const commentInput = document.querySelector('.add-comment input');
+            const commentText = commentInput.value.trim();
+            
+            if(commentText) {
+                // إنشاء تعليق جديد
+                const commentsList = document.querySelector('.comments-list');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment';
+                newComment.innerHTML = `
+                    <div class="comment-avatar">ز</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-author">زائر</span>
+                            <span class="comment-time">الآن</span>
+                        </div>
+                        <p class="comment-text">${commentText}</p>
+                        <div class="comment-actions">
+                            <button class="comment-action">
+                                <i class="fas fa-thumbs-up"></i>
+                                عاجبني
+                            </button>
+                            <button class="comment-action">
+                                <i class="fas fa-reply"></i>
+                                رد
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // إضافة التعليق في الأعلى
+                commentsList.insertBefore(newComment, commentsList.firstChild);
+                
+                // تفريغ حقل الإدخال
+                commentInput.value = '';
+                
+                // رسالة نجاح باللهجة المصرية
+                alert('كومنتك اتنشر!');
+            } else {
+                alert('ما تنساش تكتب الكومنت قبل ما تنشره!');
+            }
+        });
+        
+        // السماح بإضافة تعليق بالضغط على Enter
+        document.querySelector('.add-comment input').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                document.querySelector('.add-comment button').click();
+            }
+        });
+        
+        // تأثيرات إضافية عند التمرير
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(10, 10, 20, 0.98)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.7)';
+            } else {
+                header.style.background = 'rgba(10, 10, 20, 0.95)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.5)';
+            }
+        });
+    </script>
+</body>
+</html>
